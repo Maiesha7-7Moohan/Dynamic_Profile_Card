@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Profile Card</title>
+    <style>
+      /* Styling for the profile card */
+      #profileCard {
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        transition: all 0.3s ease;
+        background-color: #e076da;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 50px auto;
+      }
+
+      /* Active status style definition */
+      #profileCard.active-status {
+        background-color: #55ac8e;
+        border-color: #9cdab6;
+        box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+      }
+
+      #profileImage {
+        border-radius: 50%;
+        margin-bottom: 15px;
+      }
+
+      button {
+        margin: 5px;
+        padding: 8px 12px;
+        cursor: pointer;
+        border: 1px solid #599252;
+        border-radius: 5px;
+        background-color: #70ed76;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background-color: #e2e6ea;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="profileCard">
+      <img
+        id="profileImage"
+        src="https://i.ibb.co/spk2xSd2/1.jpg"
+        alt="Profile Image"
+      />
+      <h2 id="profileName">Regina George</h2>
+      <p id="profileRole">Fashion Designer</p>
+      <p id="profileBio">
+        Passionate about learning to create beautiful clothing.
+      </p>
+
+      <button id="updateNameBtn">Update Name</button>
+      <button id="updateRoleBtn">Update Role</button>
+      <button id="toggleStatusBtn">Toggle Active Status</button>
+
+      <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+      const profileCard = document.getElementById("profileCard");
+      const profileName = document.getElementById("profileName");
+      const profileRole = document.getElementById("profileRole");
+      const profileImage = document.getElementById("profileImage");
+
+      const updateNameBtn = document.getElementById("updateNameBtn");
+      const updateRoleBtn = document.getElementById("updateRoleBtn");
+      const toggleStatusBtn = document.getElementById("toggleStatusBtn");
+      const changeImageBtn = document.getElementById("changeImageBtn");
+
+      // Update Name
+      updateNameBtn.addEventListener("click", () => {
+        const newName = prompt("Enter a new name:", profileName.textContent);
+        // Ensures that the user didn't hit cancel or leave it empty
+        if (newName !== null && newName.trim() !== "") {
+          profileName.textContent = newName;
+        }
+      });
+
+      // Update Role
+      updateRoleBtn.addEventListener("click", () => {
+        const newRole = prompt("Enter a new role:", profileRole.textContent);
+        if (newRole !== null && newRole.trim() !== "") {
+          profileRole.textContent = newRole;
+        }
+      });
+
+      // Toggle Active Status
+      toggleStatusBtn.addEventListener("click", () => {
+        profileCard.classList.toggle("active-status");
+      });
+
+      // Change Profile Image (Bonus)
+      changeImageBtn.addEventListener("click", () => {
+        const newImageUrl = prompt("Enter a new image URL:", profileImage.src);
+        if (newImageUrl !== null && newImageUrl.trim() !== "") {
+          profileImage.src = newImageUrl;
+        }
+      });
+    </script>
+  </body>
+</html>
